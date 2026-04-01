@@ -1,104 +1,68 @@
-# Contentstack Marketplace App Boilerplate
+# Lucide React Icons — Contentstack Marketplace App
 
-## Provider
+A Contentstack Marketplace app that adds an icon picker powered by the [lucide-react](https://lucide.dev/) icon library. Content editors can browse, search, and select from 1,000+ icons directly within the Contentstack entry editor.
 
-`<MarketplaceAppProvider>`
+**Live example:** `marketplace-cf-lucide-react-icons.contentstackapps.com`
 
-This provider is responsible for the following actions
+## Features
 
-- Initialize the ContentStack SDK
-- Make the SDK instance available via hooks to avoid props drilling
-- Set global properties for Analytics and Error tracking
-- Send "App Initialized / Failed" event
+- **Custom Field** — searchable icon picker with pagination, compact/expanded views, and instant preview
+- **JSON RTE Plugin** — toolbar button to insert inline icons at the cursor position in Rich Text Editor fields
+- **App Configuration** — choose how icon names are stored: `kebab-case`, `camelCase`, `PascalCase`, or `JSON`
 
-## Available Hooks
+## Storage Formats
 
-- useApi
-- useAppConfig
-- useAppLocation
-- useAppSdk
-- useCustomField
-- useEntry
-- useFrame
-- useHostUrl
-- useInstallationData
-- useManagementClient
-- useSdkDataByPath
+The app configuration screen lets admins choose the format saved to the custom field:
 
-### Hook Details
+| Format | Example Value |
+|---|---|
+| kebab-case (default) | `"credit-card"` |
+| camelCase | `"creditCard"` |
+| PascalCase | `"CreditCard"` |
+| JSON | `{ "name": "credit-card" }` |
 
-#### `useApi`
-Context-aware API hook that provides structured access to Contentstack App SDK API with clear separation between Contentstack CMA operations and direct API access.
+## Quick Start (Local Development)
 
-**Returns:**
-- `callCmaApi(endpoint, options)` - Call Contentstack CMA API endpoints
-- `callDirectApi(url, options)` - Direct API access for custom use cases
-- `isApiReady` - Boolean indicating if the API is ready to use
-
-**Example:**
-```typescript
-const { callCmaApi, callDirectApi, isApiReady } = useApi();
-
-// Contentstack CMA operations
-const response = await callCmaApi('/v3/content_types');
-const contentTypes = await response.json();
-
-// Direct API access
-const response = await callDirectApi('/custom-endpoint');
-const data = await response.json();
+```bash
+npm install
+npm run dev
 ```
 
-#### `useManagementClient`
-Hook to get Contentstack Management SDK client instance. Returns the initialized management client for direct SDK operations.
+This builds the RTE plugin and starts the Vite dev server at `http://localhost:3000`.
 
-**Returns:**
-- `managementClient` - The initialized Management SDK client or null
+## Build & Run (Production)
 
-**Example:**
-```typescript
-const managementClient = useManagementClient();
-const { apiKey } = useAppIds();
-
-if (managementClient && apiKey) {
-  const stack = await managementClient.stack({ api_key: apiKey });
-  const entries = await stack.contentType('blog').entry().query().find();
-}
+```bash
+npm run build
+npm run start
 ```
 
-## Routes
+The Express server (`server.js`) serves the built app with SPA fallback routing and CORS headers for the RTE plugin bundle.
 
-Each route represents one location. It is recommended to lazy load the route components to reduce the bundle
-size.
+## Documentation
 
-#### Adding new route
+- **[SETUP.md](SETUP.md)** — Deploy to Contentstack Launch and configure the app in Developer Hub
+- **[FRONTEND_INTEGRATION.md](FRONTEND_INTEGRATION.md)** — Render selected icons on your frontend
 
-- Create a new Route component inside route. Use default export
-  - Inside `App.tsx`, lazy load the route component.
-    - eg: `const CustomFieldExtension = React.lazy(() => import("./routes/CustomField"))`
-  - Add the route wrapped inside `Suspense`.
-    - Eg: ` <Route path="/new" element={<Suspense><CustomFieldExtension /></Suspense>} />`
+## Tech Stack
 
-## Testing
+- React 18 + TypeScript
+- Vite (build tooling)
+- lucide-react (icon library)
+- Contentstack App SDK
+- Express (production server)
 
-- All e2e test files are stored in e2e folder
-- Create a `.env` file in the root directory & add environment variables as shown in `.env.sample` file.
-- Please refer the below commands to run e2e tests locally and setup the perquisites before running them.
-- `Note`: To run the below commands make sure the app is running in the background i.e on port `http://localhost:3000`
+## Scripts
 
-  ```
-    "test:chrome": "npx playwright test --config=playwright.config.ts --project=Chromium",
-    "test:firefox": "npx playwright test --config=playwright.config.ts --project=firefox",
-    "test:chrome-headed": "npx playwright test --headed --config=playwright.config.ts --project=Chromium",
-    "test:firefox-headed": "npx playwright test --headed --config=playwright.config.ts --project=firefox"
-  ```
+| Script | Description |
+|---|---|
+| `npm run dev` | Build RTE plugin + start Vite dev server |
+| `npm run build` | Production build (app + RTE plugin) |
+| `npm run start` | Run Express production server |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript type check |
+| `npm run format` | Prettier formatting |
 
-- Unit & integration tests are stored in `src/__tests__` folder
-- run `npm run test` to run unit and integration tests
+## License
 
-## Styling
-
-- This setup uses basic CSS for styling
-
-## Reference to documentation
-
-- [Marketplace App Boilerplate](https://www.contentstack.com/docs/developers/developer-hub/marketplace-app-boilerplate/)
+MIT

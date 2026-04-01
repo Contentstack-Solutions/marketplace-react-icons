@@ -1,8 +1,26 @@
 # dependencies
 node_modules
-playwright-report
-.env
+
+# build output
 dist/
 
+# environment
+.env
+
+# testing
+playwright-report
 storageState.json
 test-results
+
+# logs
+logs/
+
+# OS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# misc
+DEMO-CHAT-HISTORY.md
